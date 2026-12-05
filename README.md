@@ -1,14 +1,14 @@
 # Mer grus i gpx.studio
 
+[![Installera userscript](https://img.shields.io/badge/install-userscript-brightgreen)](https://raw.githubusercontent.com/martinaasa/gpx-studio-userscript/main/gpx-studio.user.js)
+
 Ett userscript för Firefox och Violentmonkey. **Original** använder gpx.studios vanliga gruscykelprofil. **Mer grus** sänker GraphHoppers prioritet för vägar märkta `ASPHALT` eller `PAVED`. Väljaren finns i ruttplaneringspanelen. Valet sparas lokalt och gäller från nästa gång ett gruscykelsegment beräknas eller räknas om.
 
 ## Installera i Firefox
 
 1. Installera [Violentmonkey från Firefox Add-ons](https://addons.mozilla.org/firefox/addon/violentmonkey/) om tillägget saknas.
-2. Öppna [gpx-studio.user.js](./gpx-studio.user.js) som råtext och kopiera hela filen, inklusive metadatafältet överst.
-3. Öppna [gpx.studio](https://gpx.studio/app) i Firefox. Klicka på Violentmonkey-ikonen och sedan på **+** för att skapa ett nytt script.
-4. Ersätt hela mallen med den kopierade filen. Klicka på **Save & Close** och kontrollera att scriptet är aktiverat.
-5. Ladda om sidan och öppna ruttplaneringen med pennikonen. **Grusprofil** visas överst i den utfällda panelen.
+2. Klicka på **install userscript** ovan och välj **Install** när Violentmonkey öppnar installationsdialogen.
+3. Öppna eller ladda om [gpx.studio](https://gpx.studio/app) och klicka på pennikonen. **Grusprofil** visas överst i den utfällda routingpanelen.
 
 ## Jämför lägena
 
