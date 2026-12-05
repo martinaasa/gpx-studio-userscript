@@ -1,8 +1,8 @@
 // ==UserScript==
-// @name         gpx.studio – Mer grus
+// @name         gpx.studio – More gravel
 // @namespace    https://github.com/martinaasa/gpx-studio-userscript
-// @version      0.1.0
-// @description  Välj hur starkt gruscykelprofilen föredrar obelagda vägar.
+// @version      0.1.1
+// @description  Favour unpaved roads when routing with the gravel bike profile in gpx.studio.
 // @match        https://gpx.studio/*
 // @run-at       document-start
 // @inject-into  page
@@ -20,7 +20,7 @@
     const MODES = {
         original: { label: 'Original', priority: [] },
         moreGravel: {
-            label: 'Mer grus',
+            label: 'More gravel',
             priority: [{ if: 'surface == ASPHALT || surface == PAVED', multiply_by: '0.45' }],
         },
     };
@@ -89,13 +89,13 @@
             return Reflect.apply(originalFetch, this, [input, { ...init, body: modifiedBody }]).then(
                 (response) => {
                     if (!response.ok && revision === modeRevision) {
-                        showStatus(`${label} avvisades av routingservern (HTTP ${response.status}). Välj Original och försök igen.`);
+                        showStatus(`The routing server rejected ${label} (HTTP ${response.status}). Choose Original and try again.`);
                     }
                     return response;
                 },
                 (error) => {
                     if (error?.name !== 'AbortError' && revision === modeRevision) {
-                        showStatus(`${label} kunde inte nå routingservern. Välj Original och försök igen.`);
+                        showStatus(`Could not reach the routing server in ${label} mode. Choose Original and try again.`);
                     }
                     throw error;
                 },
@@ -120,11 +120,12 @@
 
     function createControl() {
         const container = document.createElement('div');
+        container.lang = 'en-GB';
         container.style.marginBottom = '0.75rem';
 
         const label = document.createElement('label');
         label.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:0.5rem;font-size:0.8125rem';
-        label.append('Grusprofil');
+        label.append('Gravel profile');
 
         const select = document.createElement('select');
         select.style.cssText = 'font:inherit;color:inherit;background:var(--background, Canvas);border:1px solid var(--border, GrayText);border-radius:0.375rem;padding:0.2rem 0.4rem';

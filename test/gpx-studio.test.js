@@ -45,8 +45,8 @@ function post(payload = route) {
     };
 }
 
-test('Original är standard och skickar vidare samma argument och löfte', () => {
-    for (const savedMode of [null, 'original', 'okänt läge']) {
+test('Original is the default and forwards the same arguments and promise', () => {
+    for (const savedMode of [null, 'original', 'unknown mode']) {
         const { fetch, calls, promise } = install(savedMode);
         const init = post();
         assert.strictEqual(fetch(routeUrl, init), promise);
@@ -55,7 +55,7 @@ test('Original är standard och skickar vidare samma argument och löfte', () =>
     }
 });
 
-test('Mer grus lämnar andra URL:er, metoder och routingprofiler orörda', () => {
+test('More gravel passes through other URLs, methods and routing profiles unchanged', () => {
     const { fetch, calls, promise } = install('moreGravel');
     for (const [url, init] of [
         ['https://example.com/route', post()],
@@ -81,10 +81,10 @@ test('Mer grus lämnar andra URL:er, metoder och routingprofiler orörda', () =>
     }
 });
 
-test('Mer grus vidarebefordrar oläsbara eller oväntade kroppar utan ändring', () => {
+test('More gravel passes through unreadable or unexpected request bodies unchanged', () => {
     const { fetch, calls, promise } = install('moreGravel');
     for (const body of [undefined, '{', 'null', '[]', JSON.stringify({
-        ...route, custom_model: { priority: 'ogiltigt' },
+        ...route, custom_model: { priority: 'invalid' },
     })]) {
         const init = { ...post(), body };
         assert.strictEqual(fetch(routeUrl, init), promise);
@@ -92,7 +92,7 @@ test('Mer grus vidarebefordrar oläsbara eller oväntade kroppar utan ändring',
     }
 });
 
-test('Mer grus lägger till en separat regel och bevarar hela den befintliga modellen', async () => {
+test('More gravel appends a separate rule and preserves the existing model', async () => {
     const { fetch, calls, promise } = install('moreGravel');
     const customModel = {
         priority: [privateRoadRule, { if: 'road_class == PRIMARY', multiply_by: '0.8' }],
@@ -115,13 +115,13 @@ test('Mer grus lägger till en separat regel och bevarar hela den befintliga mod
     assert.deepEqual(JSON.parse(init.body), payload);
 });
 
-test('Mer grus kan lägga till priority när appen tillåter privata vägar', async () => {
+test('More gravel can add priority when the app allows private roads', async () => {
     const { fetch, calls } = install('moreGravel');
     await fetch(routeUrl, post({ ...route, custom_model: {} }));
     assert.deepEqual(JSON.parse(calls[0][1].body).custom_model, { priority: [pavedRule] });
 });
 
-test('Request-kroppar läses utan att originalet förbrukas', async () => {
+test('Request bodies are read without consuming the original', async () => {
     const { fetch, calls } = install('moreGravel');
     const request = new Request(routeUrl, post());
     await fetch(request);
@@ -135,7 +135,7 @@ test('Request-kroppar läses utan att originalet förbrukas', async () => {
     assert.equal(await malformed.text(), '{');
 });
 
-test('Ett avvisat Mer grus-anrop återför samma svar utan ett nytt routinganrop', async () => {
+test('A rejected More gravel request returns the same response without retrying', async () => {
     const response = new Response('{"message":"Test error"}', { status: 400 });
     const { fetch, calls } = install('moreGravel', response);
     assert.strictEqual(await fetch(routeUrl, post()), response);

@@ -1,27 +1,29 @@
-# Mer grus i gpx.studio
+# More gravel in gpx.studio
 
-[![Installera userscript](https://img.shields.io/badge/install-userscript-brightgreen)](https://raw.githubusercontent.com/martinaasa/gpx-studio-userscript/main/gpx-studio.user.js)
+[![Install userscript](https://img.shields.io/badge/install-userscript-brightgreen)](https://raw.githubusercontent.com/martinaasa/gpx-studio-userscript/main/gpx-studio.user.js)
 
-Ett userscript för Firefox och Violentmonkey. **Original** använder gpx.studios vanliga gruscykelprofil. **Mer grus** sänker GraphHoppers prioritet för vägar märkta `ASPHALT` eller `PAVED`. Väljaren finns i ruttplaneringspanelen. Valet sparas lokalt och gäller från nästa gång ett gruscykelsegment beräknas eller räknas om.
+A userscript for Firefox and Violentmonkey. **Original** uses the standard gpx.studio gravel bike profile. **More gravel** lowers GraphHopper's priority for roads marked `ASPHALT` or `PAVED`. Your choice is saved locally and takes effect the next time a gravel bike segment is calculated or recalculated.
 
-## Installera i Firefox
+## Install in Firefox
 
-1. Installera [Violentmonkey från Firefox Add-ons](https://addons.mozilla.org/firefox/addon/violentmonkey/) om tillägget saknas.
-2. Klicka på **install userscript** ovan och välj **Install** när Violentmonkey öppnar installationsdialogen.
-3. Öppna eller ladda om [gpx.studio](https://gpx.studio/app) och klicka på pennikonen. **Grusprofil** visas överst i den utfällda routingpanelen.
+1. Install [Violentmonkey from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/violentmonkey/) if needed.
+2. Click **install userscript** above, then click **Install** in the Violentmonkey dialogue.
+3. Open or reload [gpx.studio](https://gpx.studio/app) and click the pencil icon. **Gravel profile** appears at the top of the expanded routing panel.
 
-## Jämför lägena
+If you installed version 0.1.0, open the Violentmonkey dashboard and click **Update** next to the existing script to upgrade to the English version.
 
-1. Aktivera routing och välj gruscykel som aktivitet. Behåll samma inställning för privata vägar i båda försöken.
-2. Välj **Original** och rita ett segment. Välj sedan **Mer grus** och rita ett nytt segment mellan samma punkter.
-3. Jämför vägval och avstånd. Välj underlag i höjdprofilens färgmeny för att se var rutterna går på asfalt, grus och andra ytor.
+## Compare the modes
 
-Två offentliga testpunkter nära Kortedala är `12.03177, 57.73233` och `12.07211, 57.73543` (longitud, latitud). Den manuella referensmätningen gav ungefär 2,95 km med Original och 3,04 km med Mer grus. Delen märkt asfalt minskade från cirka 1,99 km till 0,55 km. Vägval och mått kan variera när kartdata uppdateras.
+1. Enable routing and select **Gravel bike** as the activity. Use the same private roads setting for both runs.
+2. Select **Original** and draw a segment. Then select **More gravel** and draw another segment between the same points.
+3. Compare the routes and distances. Select **Surface** in the elevation profile's colour menu to see which sections use asphalt, gravel and other surfaces.
 
-Om routingservern avvisar en anpassad förfrågan visas ett meddelande vid väljaren. Välj **Original** och beräkna segmentet igen.
+Two public test points near Kortedala are `12.03177, 57.73233` and `12.07211, 57.73543` (longitude, latitude). The reference route measured about 2.95 km with Original and 3.04 km with More gravel. The length marked as asphalt fell from about 1.99 km to 0.55 km. Routes and distances may vary as map data changes.
 
-## Ändra viktningen
+If the routing server rejects a customised request, a message appears next to the selector. Choose **Original** and recalculate the segment.
 
-Öppna scriptet i Violentmonkeys redigerare och ändra `multiply_by` i `MODES.moreGravel.priority`. Använd en sträng med decimalpunkt. Ett lägre värde än `'0.45'` gör asfalt och belagd väg mindre attraktiva. Ett värde närmare `'1.0'` gör skillnaden mindre. Spara och ladda om gpx.studio. För ett nytt läge i repot, lägg till ett objekt med `label` och `priority` i `MODES`.
+## Adjust the weighting
 
-Kör `node --test` från repots rot. Scriptet har inga byggsteg eller externa JavaScript-beroenden.
+Open the script in the Violentmonkey editor and change `multiply_by` in `MODES.moreGravel.priority`. Use a string with a decimal point. A value below `'0.45'` gives roads marked `ASPHALT` or `PAVED` even lower priority. A value closer to `'1.0'` reduces the effect. Save and reload gpx.studio. To add a mode, add an entry with `label` and `priority` to `MODES`.
+
+Run `node --test` from the repository root. The script has no build steps or external JavaScript dependencies.
