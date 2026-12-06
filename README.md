@@ -28,8 +28,6 @@ Both custom gravel modes apply a 0.50 priority factor to paths tagged with both 
 2. For gravel, read **Last gravel segment** beneath the selector. It shows the distance and percentage of known gravel, asphalt, unknown surface and other surfaces where present. Known gravel includes gravel, fine gravel and compacted surfaces. Generic paved surfaces count as other surfaces. The distances are approximate and come from GraphHopper's route geometry and surface data.
 3. Select **Surface** in the elevation profile's colour menu to see where the surfaces change along the route.
 
-Two public test points near Kortedala are `12.03177, 57.73233` and `12.07211, 57.73543` (longitude, latitude). In Firefox, **Balanced gravel** increased known gravel from 0.76 km to 1.14 km compared with **Original**. Asphalt fell from 1.99 km to 1.78 km and unknown surface from 0.20 km to 0.00 km. An earlier **More gravel** run gave 0.55 km of asphalt. Routes and distances may vary as map data changes.
-
 If the routing server rejects a customised request, a message appears next to the selector. Choose **Original** and recalculate the segment.
 
 ## Adjust the weighting

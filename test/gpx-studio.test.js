@@ -17,7 +17,7 @@ const groundHikingRule = {
     multiply_by: '0.50',
 };
 const route = {
-    points: [[12.03177, 57.73233], [12.07211, 57.73543]],
+    points: [[0, 0], [0, 0.01]],
     profile: 'gravelbike',
     elevation: true,
     points_encoded: false,
@@ -219,7 +219,7 @@ test('Original gravel reports distances and shares from surface ranges without c
     let reportSummary;
     const summary = new Promise((resolve) => { reportSummary = resolve; });
     const path = {
-        points: { coordinates: Array.from({ length: 11 }, (_, i) => [12.03177, 57.73233 + 0.001 * i]) },
+        points: { coordinates: Array.from({ length: 11 }, (_, i) => [0, 0.001 * i]) },
         details: { surface: [
             [0, 1, 'gravel'], [1, 2, 'fine_gravel'], [2, 3, 'compacted'], [3, 5, 'asphalt'],
             [5, 6, 'missing'], [6, 7, 'other'], [8, 10, 'paved'],
