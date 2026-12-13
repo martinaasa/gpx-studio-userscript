@@ -18,6 +18,11 @@ const groundHikingRule = {
     if: 'road_class == PATH && hike_rating == 1 && surface == GROUND',
     multiply_by: '0.50',
 };
+const moreGravelRules = [
+    cycleLinkRule, pavedRule, gravelPathRule, groundHikingRule,
+    { if: 'road_class == TRACK && surface == GRAVEL && bike_road_access == YES', multiply_by: '2.20' },
+    { if: 'road_class == PATH && surface == GROUND && hike_rating == 0 && bike_priority < 1.0', multiply_by: '0.50' },
+];
 const route = {
     points: [[0, 0], [0, 0.01]],
     profile: 'gravelbike',
@@ -122,7 +127,7 @@ test('More gravel keeps the asphalt penalty, favours known gravel paths and pres
     assert.deepEqual({ ...options }, { ...init, body: options.body });
     assert.deepEqual(JSON.parse(options.body), {
         ...payload,
-        custom_model: { ...customModel, priority: [...customModel.priority, cycleLinkRule, pavedRule, gravelPathRule, groundHikingRule] },
+        custom_model: { ...customModel, priority: [...customModel.priority, ...moreGravelRules] },
     });
     assert.deepEqual(JSON.parse(init.body), payload);
 });
@@ -131,7 +136,7 @@ test('More gravel can add priority when the app allows private roads', async () 
     const { fetch, calls } = install('moreGravel');
     await fetch(routeUrl, post({ ...route, custom_model: {} }));
     assert.deepEqual(JSON.parse(calls[0][1].body).custom_model, {
-        priority: [cycleLinkRule, pavedRule, gravelPathRule, groundHikingRule],
+        priority: moreGravelRules,
     });
 });
 
@@ -141,7 +146,7 @@ test('Request bodies are read without consuming the original', async () => {
     await fetch(request);
     assert.strictEqual(calls[0][0], request);
     assert.deepEqual(JSON.parse(calls[0][1].body).custom_model.priority, [
-        privateRoadRule, cycleLinkRule, pavedRule, gravelPathRule, groundHikingRule,
+        privateRoadRule, ...moreGravelRules,
     ]);
     assert.deepEqual(await request.json(), route);
 

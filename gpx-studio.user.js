@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         gpx.studio – More gravel
 // @namespace    https://github.com/martinaasa/gpx-studio-userscript
-// @version      0.2.1
+// @version      0.2.2
 // @description  Tune gravel and mountain bike routing and see the surface breakdown in gpx.studio.
 // @match        https://gpx.studio/*
 // @run-at       document-start
@@ -49,6 +49,8 @@
                         { else_if: 'surface == ASPHALT || surface == PAVED', multiply_by: '0.45' },
                         { if: 'road_class == PATH && (surface == COMPACTED || surface == GRAVEL || surface == FINE_GRAVEL)', multiply_by: '1.80' },
                         GROUND_HIKING_PATH,
+                        { if: 'road_class == TRACK && surface == GRAVEL && bike_road_access == YES', multiply_by: '2.20' },
+                        { if: 'road_class == PATH && surface == GROUND && hike_rating == 0 && bike_priority < 1.0', multiply_by: '0.50' },
                     ],
                 },
             },

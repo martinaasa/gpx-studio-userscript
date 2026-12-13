@@ -22,6 +22,8 @@ If you installed version 0.1.0, open the Violentmonkey dashboard and click **Upd
 
 To reduce detours, both custom gravel modes use a milder factor of 0.85 in place of the usual asphalt or paved penalty on smooth cycle links. Cycleways and paths must have `smoothness=good` or `smoothness=excellent`. Paths also require a GraphHopper `bike_priority` of at least 1.3. The rule applies in towns and in the countryside.
 
+**More gravel** also favours gravel tracks over low-priority dirt paths. It applies a 2.20 factor to tracks where GraphHopper reports `surface=gravel` and `bike_road_access=yes`. This can include rough tracks. It applies a 0.50 factor to paths with `surface=ground`, no hiking rating and a `bike_priority` below 1.0.
+
 Both custom gravel modes apply a 0.50 priority factor to paths tagged with both `sac_scale=hiking` and `surface=ground`.
 
 ## Compare segments
