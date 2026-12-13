@@ -7,7 +7,9 @@ const { runInNewContext } = require('node:vm');
 const script = readFileSync(path.join(__dirname, '../gpx-studio.user.js'), 'utf8');
 const routeUrl = 'https://graphhopper.gpx.studio/route';
 const privateRoadRule = { if: 'bike_road_access == PRIVATE', multiply_by: '0.0' };
-const pavedRule = { if: 'surface == ASPHALT || surface == PAVED', multiply_by: '0.45' };
+const smoothCycleLink = '(road_class == CYCLEWAY || (road_class == PATH && bike_priority >= 1.3)) && (smoothness == GOOD || smoothness == EXCELLENT) && (surface == ASPHALT || surface == PAVED)';
+const cycleLinkRule = { if: smoothCycleLink, multiply_by: '0.85' };
+const pavedRule = { else_if: 'surface == ASPHALT || surface == PAVED', multiply_by: '0.45' };
 const gravelPathRule = {
     if: 'road_class == PATH && (surface == COMPACTED || surface == GRAVEL || surface == FINE_GRAVEL)',
     multiply_by: '1.80',
@@ -120,7 +122,7 @@ test('More gravel keeps the asphalt penalty, favours known gravel paths and pres
     assert.deepEqual({ ...options }, { ...init, body: options.body });
     assert.deepEqual(JSON.parse(options.body), {
         ...payload,
-        custom_model: { ...customModel, priority: [...customModel.priority, pavedRule, gravelPathRule, groundHikingRule] },
+        custom_model: { ...customModel, priority: [...customModel.priority, cycleLinkRule, pavedRule, gravelPathRule, groundHikingRule] },
     });
     assert.deepEqual(JSON.parse(init.body), payload);
 });
@@ -129,7 +131,7 @@ test('More gravel can add priority when the app allows private roads', async () 
     const { fetch, calls } = install('moreGravel');
     await fetch(routeUrl, post({ ...route, custom_model: {} }));
     assert.deepEqual(JSON.parse(calls[0][1].body).custom_model, {
-        priority: [pavedRule, gravelPathRule, groundHikingRule],
+        priority: [cycleLinkRule, pavedRule, gravelPathRule, groundHikingRule],
     });
 });
 
@@ -139,7 +141,7 @@ test('Request bodies are read without consuming the original', async () => {
     await fetch(request);
     assert.strictEqual(calls[0][0], request);
     assert.deepEqual(JSON.parse(calls[0][1].body).custom_model.priority, [
-        privateRoadRule, pavedRule, gravelPathRule, groundHikingRule,
+        privateRoadRule, cycleLinkRule, pavedRule, gravelPathRule, groundHikingRule,
     ]);
     assert.deepEqual(await request.json(), route);
 
@@ -165,6 +167,7 @@ test('Balanced gravel accounts for track type and rough surfaces before penalisi
         { if: 'surface == SAND || surface == GRASS', multiply_by: '0.30' },
         { else_if: 'smoothness == VERY_BAD || smoothness == HORRIBLE || smoothness == VERY_HORRIBLE || smoothness == IMPASSABLE', multiply_by: '0.40' },
         { else_if: 'surface == MISSING && road_class == TRACK && (track_type == GRADE4 || track_type == GRADE5)', multiply_by: '0.55' },
+        { else_if: smoothCycleLink, multiply_by: '0.85' },
         { else_if: 'surface == ASPHALT || surface == PAVED', multiply_by: '0.68' },
         { else_if: 'surface == MISSING || surface == OTHER', multiply_by: '0.65' },
         groundHikingRule,

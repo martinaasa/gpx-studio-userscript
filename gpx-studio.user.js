@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         gpx.studio – More gravel
 // @namespace    https://github.com/martinaasa/gpx-studio-userscript
-// @version      0.2.0
+// @version      0.2.1
 // @description  Tune gravel and mountain bike routing and see the surface breakdown in gpx.studio.
 // @match        https://gpx.studio/*
 // @run-at       document-start
@@ -17,6 +17,9 @@
     const CARD = '[data-slot="card-content"]';
     const ROUTING_HELP = `${CARD} a[href$="/help/toolbar/routing"]`;
     const ORIGINAL = { label: 'Original', priority: [] };
+    const SMOOTH_CYCLE_LINK = '(road_class == CYCLEWAY || (road_class == PATH && bike_priority >= 1.3))'
+        + ' && (smoothness == GOOD || smoothness == EXCELLENT)'
+        + ' && (surface == ASPHALT || surface == PAVED)';
     const GROUND_HIKING_PATH = {
         if: 'road_class == PATH && hike_rating == 1 && surface == GROUND',
         multiply_by: '0.50',
@@ -33,6 +36,7 @@
                         { if: 'surface == SAND || surface == GRASS', multiply_by: '0.30' },
                         { else_if: 'smoothness == VERY_BAD || smoothness == HORRIBLE || smoothness == VERY_HORRIBLE || smoothness == IMPASSABLE', multiply_by: '0.40' },
                         { else_if: 'surface == MISSING && road_class == TRACK && (track_type == GRADE4 || track_type == GRADE5)', multiply_by: '0.55' },
+                        { else_if: SMOOTH_CYCLE_LINK, multiply_by: '0.85' },
                         { else_if: 'surface == ASPHALT || surface == PAVED', multiply_by: '0.68' },
                         { else_if: 'surface == MISSING || surface == OTHER', multiply_by: '0.65' },
                         GROUND_HIKING_PATH,
@@ -41,7 +45,8 @@
                 moreGravel: {
                     label: 'More gravel',
                     priority: [
-                        { if: 'surface == ASPHALT || surface == PAVED', multiply_by: '0.45' },
+                        { if: SMOOTH_CYCLE_LINK, multiply_by: '0.85' },
+                        { else_if: 'surface == ASPHALT || surface == PAVED', multiply_by: '0.45' },
                         { if: 'road_class == PATH && (surface == COMPACTED || surface == GRAVEL || surface == FINE_GRAVEL)', multiply_by: '1.80' },
                         GROUND_HIKING_PATH,
                     ],

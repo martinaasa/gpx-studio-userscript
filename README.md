@@ -17,8 +17,10 @@ If you installed version 0.1.0, open the Violentmonkey dashboard and click **Upd
 | Activity | Mode | Routing preference |
 | --- | --- | --- |
 | Gravel bike | **Balanced gravel** | Favours known gravel over asphalt, generic paved surfaces and unknown surfaces. Gives a stronger penalty to sand, grass, very rough surfaces and grade 4–5 tracks where the surface tag is missing. |
-| Gravel bike | **More gravel** | Applies a 0.45 priority factor to asphalt and generic paved surfaces, and a 1.80 factor to paths with gravel, fine gravel or compacted surfaces. |
+| Gravel bike | **More gravel** | By default, applies a 0.45 priority factor to asphalt and generic paved surfaces, and a 1.80 factor to paths with gravel, fine gravel or compacted surfaces. |
 | Mountain bike | **MTB XC** | Reduces priority for trails rated S3 and above. Applies a small penalty to paths with no technical grade or MTB network information. |
+
+To reduce detours, both custom gravel modes use a milder factor of 0.85 in place of the usual asphalt or paved penalty on smooth cycle links. Cycleways and paths must have `smoothness=good` or `smoothness=excellent`. Paths also require a GraphHopper `bike_priority` of at least 1.3. The rule applies in towns and in the countryside.
 
 Both custom gravel modes apply a 0.50 priority factor to paths tagged with both `sac_scale=hiking` and `surface=ground`.
 
